@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio Keysa Nazmi Hanifa - Penulis dan Traveler">
+  <meta name="keywords" content="Keysa Nazmi Hanifa, portfolio, traveler, penulis">
+  <meta name="author" content="Keysa Nazmi Hanifa">
+  <title>Keysa Nazmi Hanifa | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Lora:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-primary: #FDF6E3;
+      --bg-secondary: #F5E6D3;
+      --text-primary: #5D4037;
+      --accent-primary: #E8A849;
+      --accent-secondary: #D4763A;
+    }
+    
+    .dark {
+      --bg-primary: #2D2A26;
+      --bg-secondary: #3D3833;
+      --text-primary: #F5E6D3;
+      --accent-primary: #E8A849;
+      --accent-secondary: #D4763A;
+    }
+    
+    * {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    
+    .font-body {
+      font-family: 'Lora', serif;
+    }
+    
+    .bg-theme {
+      background-color: var(--bg-primary);
+    }
+    
+    .bg-theme-secondary {
+      background-color: var(--bg-secondary);
+    }
+    
+    .text-theme {
+      color: var(--text-primary);
+    }
+    
+    .text-accent {
+      color: var(--accent-primary);
+    }
+    
+    .text-accent-secondary {
+      color: var(--accent-secondary);
+    }
+    
+    .bg-accent {
+      background-color: var(--accent-primary);
+    }
+    
+    .bg-accent-secondary {
+      background-color: var(--accent-secondary);
+    }
+    
+    .border-accent {
+      border-color: var(--accent-primary);
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    
+    .parallax-bg {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    
+    .glass-effect {
+      backdrop-filter: blur(10px);
+      background: rgba(253, 246, 227, 0.8);
+    }
+    
+    .dark .glass-effect {
+      background: rgba(45, 42, 38, 0.8);
+    }
+    
+    .hover-lift {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .chatbot-bubble {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+    }
+    
+    .scroll-indicator {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+    
+    .sidebar {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+    }
+    
+    .portfolio-item {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    
+    .portfolio-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.6s ease-out;
+    }
+    
+    .counter-number {
+      font-size: 4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(232, 168, 73, 0.2);
+    }
+    
+    .video-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .video-modal.active {
+      display: flex;
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-primary);
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-secondary);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full font-body bg-theme text-theme overflow-x-hidden"><!-- Scroll Progress Indicator -->
+  <div id="scrollIndicator" class="scroll-indicator" style="width: 0%"></div><!-- Sidebar Navigation -->
+  <nav class="sidebar hidden lg:flex flex-col gap-3 p-3"><a href="#beranda" class="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white hover:scale-110 transition-transform" title="Beranda">
+    <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20">
+     <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+    </svg></a> <a href="#tentang" class="w-10 h-10 rounded-full bg-theme-secondary border-2 border-accent flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-all" title="Tentang">
+    <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20">
+     <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+    </svg></a> <a href="#portofolio" class="w-10 h-10 rounded-full bg-theme-secondary border-2 border-accent flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-all" title="Portofolio">
+    <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20">
+     <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z" />
+    </svg></a> <a href="#cv" class="w-10 h-10 rounded-full bg-theme-secondary border-2 border-accent flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-all" title="CV">
+    <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20">
+     <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd" />
+    </svg></a> <a href="#kontak" class="w-10 h-10 rounded-full bg-theme-secondary border-2 border-accent flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-all" title="Kontak">
+    <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20">
+     <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+    </svg></a>
+  </nav><!-- Header / Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-effect">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16 sm:h-20"><a href="#beranda" class="font-display text-2xl sm:text-3xl font-bold text-accent"> Keysa<span class="text-accent-secondary">.</span> </a> <!-- Desktop Navigation -->
+     <nav class="hidden md:flex items-center gap-8"><a href="#beranda" class="text-theme hover:text-accent transition-colors font-medium">Beranda</a> <a href="#tentang" class="text-theme hover:text-accent transition-colors font-medium">Tentang</a> <a href="#portofolio" class="text-theme hover:text-accent transition-colors font-medium">Portofolio</a> <a href="#cv" class="text-theme hover:text-accent transition-colors font-medium">CV</a> <a href="#kontak" class="text-theme hover:text-accent transition-colors font-medium">Kontak</a>
+     </nav>
+     <div class="flex items-center gap-4"><!-- Dark/Light Mode Toggle --> <button id="themeToggle" class="w-10 h-10 rounded-full bg-theme-secondary flex items-center justify-center hover:bg-accent hover:text-white transition-all" aria-label="Toggle dark mode">
+       <svg id="sunIcon" class="w-5 h-5 hidden" fill="currentColor" viewbox="0 0 20 20">
+        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
+       </svg>
+       <svg id="moonIcon" class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20">
+        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+       </svg></button> <!-- Mobile Menu Button --> <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-full bg-theme-secondary flex items-center justify-center" aria-label="Menu">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div>
+   </div><!-- Mobile Navigation -->
+   <div id="mobileMenu" class="hidden md:hidden bg-theme-secondary">
+    <div class="px-4 py-4 space-y-3"><a href="#beranda" class="block py-2 text-theme hover:text-accent transition-colors font-medium">Beranda</a> <a href="#tentang" class="block py-2 text-theme hover:text-accent transition-colors font-medium">Tentang</a> <a href="#portofolio" class="block py-2 text-theme hover:text-accent transition-colors font-medium">Portofolio</a> <a href="#cv" class="block py-2 text-theme hover:text-accent transition-colors font-medium">CV</a> <a href="#kontak" class="block py-2 text-theme hover:text-accent transition-colors font-medium">Kontak</a>
+    </div>
+   </div>
+  </header>
+  <main class="w-full"><!-- Hero Section -->
+   <section id="beranda" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20"><!-- Decorative Background -->
+    <div class="absolute inset-0 opacity-10">
+     <div class="absolute top-20 left-10 w-72 h-72 bg-accent rounded-full blur-3xl"></div>
+     <div class="absolute bottom-20 right-10 w-96 h-96 bg-accent-secondary rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+     <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="text-center lg:text-left">
+       <p class="text-accent font-medium mb-4 animate-fade-in-up opacity-0 delay-100">✨ Selamat Datang</p>
+       <h1 id="heroTitle" class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 animate-fade-in-up opacity-0 delay-200">Aku, Karyaku<br>
+        dalam <span class="text-accent">Traveling</span></h1>
+       <p class="text-lg sm:text-xl opacity-80 mb-8 animate-fade-in-up opacity-0 delay-300">Menjelajahi dunia, mengabadikan momen, dan berbagi cerita perjalanan.</p>
+       <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fade-in-up opacity-0 delay-400"><a href="#portofolio" class="px-8 py-4 bg-accent text-white rounded-full font-medium hover:bg-accent-secondary transition-colors hover-lift"> Lihat Karya </a> <a href="#kontak" class="px-8 py-4 border-2 border-accent text-accent rounded-full font-medium hover:bg-accent hover:text-white transition-all hover-lift"> Hubungi Saya </a>
+       </div>
+      </div><!-- Airplane Illustration -->
+      <div class="flex justify-center animate-fade-in-up opacity-0 delay-500">
+       <div class="relative animate-float">
+        <svg viewbox="0 0 400 300" class="w-full max-w-md" xmlns="http://www.w3.org/2000/svg"><!-- Sky Background --> <defs>
+          <lineargradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+           <stop offset="0%" style="stop-color:#FDF6E3;stop-opacity:0.5" />
+           <stop offset="100%" style="stop-color:#F5E6D3;stop-opacity:0.8" />
+          </lineargradient>
+          <lineargradient id="planeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#E8A849" />
+           <stop offset="100%" style="stop-color:#D4763A" />
+          </lineargradient>
+         </defs> <!-- Clouds --> <ellipse cx="80" cy="80" rx="40" ry="25" fill="#ffffff" opacity="0.8" /> <ellipse cx="110" cy="75" rx="30" ry="20" fill="#ffffff" opacity="0.8" /> <ellipse cx="320" cy="120" rx="35" ry="22" fill="#ffffff" opacity="0.7" /> <ellipse cx="350" cy="115" rx="25" ry="18" fill="#ffffff" opacity="0.7" /> <ellipse cx="60" cy="200" rx="30" ry="18" fill="#ffffff" opacity="0.6" /> <!-- Airplane Body --> <ellipse cx="200" cy="150" rx="100" ry="25" fill="url(#planeGrad)" /> <!-- Cockpit --> <ellipse cx="290" cy="150" rx="20" ry="18" fill="#5D4037" /> <ellipse cx="295" cy="148" rx="12" ry="10" fill="#87CEEB" opacity="0.8" /> <!-- Tail --> <polygon points="100,150 70,100 90,150" fill="url(#planeGrad)" /> <polygon points="100,150 70,200 90,150" fill="#D4763A" /> <!-- Wings --> <polygon points="180,150 220,150 250,80 170,80" fill="#D4763A" /> <polygon points="180,150 220,150 250,220 170,220" fill="#E8A849" /> <!-- Engine --> <ellipse cx="200" cy="85" rx="15" ry="10" fill="#5D4037" /> <ellipse cx="200" cy="215" rx="15" ry="10" fill="#5D4037" /> <!-- Windows --> <circle cx="240" cy="150" r="5" fill="#87CEEB" /> <circle cx="220" cy="150" r="5" fill="#87CEEB" /> <circle cx="200" cy="150" r="5" fill="#87CEEB" /> <circle cx="180" cy="150" r="5" fill="#87CEEB" /> <circle cx="160" cy="150" r="5" fill="#87CEEB" /> <!-- Contrails --> <line x1="100" y1="130" x2="30" y2="130" stroke="#ffffff" stroke-width="4" opacity="0.6" /> <line x1="100" y1="170" x2="30" y2="170" stroke="#ffffff" stroke-width="4" opacity="0.6" />
+        </svg>
+       </div>
+      </div>
+     </div>
+    </div><!-- Scroll Down Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"><a href="#tentang" class="flex flex-col items-center text-accent"> <span class="text-sm mb-2">Scroll</span>
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg></a>
+    </div>
+   </section><!-- About Section -->
+   <section id="tentang" class="py-20 bg-theme-secondary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <p class="text-accent font-medium mb-2">Kenali Saya</p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold">Tentang Saya</h2>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12 items-center"><!-- Cat Illustration -->
+      <div class="flex justify-center">
+       <div class="relative">
+        <div class="w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-accent/20 flex items-center justify-center">
+         <svg viewbox="0 0 200 200" class="w-56 h-56 sm:w-64 sm:h-64" xmlns="http://www.w3.org/2000/svg"><!-- Realistic Classic Cat --> <defs>
+           <radialgradient id="furGrad" cx="50%" cy="30%" r="70%">
+            <stop offset="0%" style="stop-color:#D4A574" />
+            <stop offset="50%" style="stop-color:#B8956A" />
+            <stop offset="100%" style="stop-color:#8B7355" />
+           </radialgradient>
+           <radialgradient id="eyeGrad" cx="30%" cy="30%" r="50%">
+            <stop offset="0%" style="stop-color:#90EE90" />
+            <stop offset="70%" style="stop-color:#228B22" />
+            <stop offset="100%" style="stop-color:#006400" />
+           </radialgradient>
+          </defs> <!-- Body --> <ellipse cx="100" cy="140" rx="55" ry="45" fill="url(#furGrad)" /> <!-- Head --> <ellipse cx="100" cy="75" rx="45" ry="40" fill="url(#furGrad)" /> <!-- Ears --> <polygon points="60,50 55,15 80,45" fill="#B8956A" /> <polygon points="63,48 60,25 75,45" fill="#FFB6C1" /> <polygon points="140,50 145,15 120,45" fill="#B8956A" /> <polygon points="137,48 140,25 125,45" fill="#FFB6C1" /> <!-- Eyes --> <ellipse cx="80" cy="70" rx="12" ry="14" fill="white" /> <ellipse cx="120" cy="70" rx="12" ry="14" fill="white" /> <ellipse cx="80" cy="70" rx="8" ry="10" fill="url(#eyeGrad)" /> <ellipse cx="120" cy="70" rx="8" ry="10" fill="url(#eyeGrad)" /> <ellipse cx="80" cy="68" rx="4" ry="5" fill="#000" /> <ellipse cx="120" cy="68" rx="4" ry="5" fill="#000" /> <circle cx="77" cy="66" r="2" fill="white" /> <circle cx="117" cy="66" r="2" fill="white" /> <!-- Nose --> <polygon points="100,82 95,90 105,90" fill="#FFB6C1" /> <!-- Mouth --> <path d="M100,90 Q95,98 90,95" fill="none" stroke="#5D4037" stroke-width="1.5" /> <path d="M100,90 Q105,98 110,95" fill="none" stroke="#5D4037" stroke-width="1.5" /> <!-- Whiskers --> <line x1="75" y1="85" x2="45" y2="80" stroke="#5D4037" stroke-width="1" /> <line x1="75" y1="88" x2="45" y2="90" stroke="#5D4037" stroke-width="1" /> <line x1="75" y1="91" x2="45" y2="100" stroke="#5D4037" stroke-width="1" /> <line x1="125" y1="85" x2="155" y2="80" stroke="#5D4037" stroke-width="1" /> <line x1="125" y1="88" x2="155" y2="90" stroke="#5D4037" stroke-width="1" /> <line x1="125" y1="91" x2="155" y2="100" stroke="#5D4037" stroke-width="1" /> <!-- Front Paws --> <ellipse cx="70" cy="175" rx="15" ry="12" fill="#B8956A" /> <ellipse cx="130" cy="175" rx="15" ry="12" fill="#B8956A" /> <!-- Tail --> <path d="M155,140 Q180,130 175,100 Q170,80 160,85" fill="none" stroke="url(#furGrad)" stroke-width="12" stroke-linecap="round" /> <!-- Fur Details --> <path d="M85,55 L90,60 L95,55" fill="none" stroke="#8B7355" stroke-width="1" /> <path d="M105,55 L110,60 L115,55" fill="none" stroke="#8B7355" stroke-width="1" />
+         </svg>
+        </div><!-- Decorative Elements -->
+        <div class="absolute -top-4 -right-4 w-16 h-16 bg-accent rounded-full flex items-center justify-center text-white font-bold"><span class="text-2xl">✈️</span>
+        </div>
+       </div>
+      </div><!-- Bio Content -->
+      <div>
+       <h3 class="font-display text-2xl sm:text-3xl font-bold mb-6">Keysa Nazmi Hanifa</h3>
+       <p id="bioText" class="text-lg leading-relaxed mb-8 opacity-80">Saya Nazmi Hanifa, seorang yang suka berrekreasi atau traveling. Namun, waktu kecil saya suka menggambar dan sempat mengikuti beberapa lomba.</p><!-- Counter Stats -->
+       <div class="bg-theme rounded-2xl p-6 mb-8">
+        <div class="text-center">
+         <div class="counter-number" id="countryCounter">
+          0
+         </div>
+         <p class="text-lg font-medium mt-2">Negara Dikunjungi</p>
+        </div>
+       </div><!-- Skills -->
+       <div class="space-y-4">
+        <h4 class="font-display text-xl font-bold">Kemampuan</h4>
+        <div>
+         <div class="flex justify-between mb-2"><span>Fotografi Perjalanan</span> <span>90%</span>
+         </div>
+         <div class="h-3 bg-theme rounded-full overflow-hidden">
+          <div class="skill-bar h-full rounded-full" style="width: 90%"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span>Menggambar</span> <span>85%</span>
+         </div>
+         <div class="h-3 bg-theme rounded-full overflow-hidden">
+          <div class="skill-bar h-full rounded-full" style="width: 85%"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span>Pencak Silat</span> <span>80%</span>
+         </div>
+         <div class="h-3 bg-theme rounded-full overflow-hidden">
+          <div class="skill-bar h-full rounded-full" style="width: 80%"></div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Portfolio Section -->
+   <section id="portofolio" class="py-20 bg-theme">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-12">
+      <p class="text-accent font-medium mb-2">Galeri</p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-8">Portofolio Saya</h2><!-- Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-4 mb-12"><button data-filter="semua" class="filter-btn px-6 py-3 rounded-full bg-accent text-white font-medium transition-all hover-lift active"> Semua </button> <button data-filter="dokumentasi" class="filter-btn px-6 py-3 rounded-full border-2 border-accent text-accent font-medium transition-all hover:bg-accent hover:text-white hover-lift"> Dokumentasi </button> <button data-filter="video" class="filter-btn px-6 py-3 rounded-full border-2 border-accent text-accent font-medium transition-all hover:bg-accent hover:text-white hover-lift"> Video / Foto </button>
+      </div>
+     </div><!-- Portfolio Grid -->
+     <div id="portfolioGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Portfolio Item 1 -->
+      <div class="portfolio-item visible bg-theme-secondary rounded-2xl overflow-hidden hover-lift" data-category="dokumentasi">
+       <div class="aspect-video bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center relative">
+        <svg viewbox="0 0 100 60" class="w-32 h-20" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="20" width="90" height="35" rx="3" fill="#CD853F" /> <rect x="10" y="15" width="80" height="30" rx="2" fill="#DEB887" /> <rect x="20" y="25" width="60" height="15" rx="1" fill="#F5F5DC" /> <circle cx="75" cy="22" r="5" fill="#FFD700" /> <text x="50" y="35" text-anchor="middle" fill="#5D4037" font-size="8" font-family="serif">
+          Dokumen
+         </text>
+        </svg>
+        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-sm font-medium text-amber-700">
+         Dokumentasi
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-display text-xl font-bold mb-2">Perjalanan ke Bali</h3>
+        <p class="opacity-70 mb-4">Dokumentasi perjalanan wisata ke Pulau Dewata dengan berbagai destinasi menarik.</p><button class="text-accent font-medium hover:text-accent-secondary transition-colors" onclick="openVideoModal('bali')"> Lihat Detail → </button>
+       </div>
+      </div><!-- Portfolio Item 2 -->
+      <div class="portfolio-item visible bg-theme-secondary rounded-2xl overflow-hidden hover-lift" data-category="video">
+       <div class="aspect-video bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center relative">
+        <svg viewbox="0 0 100 60" class="w-32 h-20" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="80" height="40" rx="5" fill="#2D3748" /> <polygon points="40,20 40,40 60,30" fill="#E8A849" /> <circle cx="50" cy="30" r="15" fill="none" stroke="#E8A849" stroke-width="2" />
+        </svg>
+        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-sm font-medium text-blue-700">
+         Video
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-display text-xl font-bold mb-2">Video Perjalanan</h3>
+        <p class="opacity-70 mb-4">Kompilasi video singkat dari berbagai momen perjalanan yang berkesan.</p><button class="text-accent font-medium hover:text-accent-secondary transition-colors" onclick="openVideoModal('video')"> Lihat Detail → </button>
+       </div>
+      </div><!-- Portfolio Item 3 -->
+      <div class="portfolio-item visible bg-theme-secondary rounded-2xl overflow-hidden hover-lift" data-category="dokumentasi">
+       <div class="aspect-video bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center relative">
+        <svg viewbox="0 0 100 60" class="w-32 h-20" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="10" width="70" height="45" rx="3" fill="#fff" stroke="#5D4037" stroke-width="2" /> <rect x="20" y="15" width="25" height="18" fill="#90EE90" /> <line x1="50" y1="18" x2="80" y2="18" stroke="#ccc" stroke-width="2" /> <line x1="50" y1="25" x2="75" y2="25" stroke="#ccc" stroke-width="2" /> <line x1="20" y1="40" x2="80" y2="40" stroke="#ccc" stroke-width="2" /> <line x1="20" y1="48" x2="60" y2="48" stroke="#ccc" stroke-width="2" />
+        </svg>
+        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-sm font-medium text-green-700">
+         Dokumentasi
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-display text-xl font-bold mb-2">Catatan Perjalanan</h3>
+        <p class="opacity-70 mb-4">Kumpulan catatan dan jurnal dari setiap petualangan yang dilalui.</p><button class="text-accent font-medium hover:text-accent-secondary transition-colors" onclick="openVideoModal('catatan')"> Lihat Detail → </button>
+       </div>
+      </div><!-- Portfolio Item 4 -->
+      <div class="portfolio-item visible bg-theme-secondary rounded-2xl overflow-hidden hover-lift" data-category="video">
+       <div class="aspect-video bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center relative">
+        <svg viewbox="0 0 100 60" class="w-32 h-20" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="5" width="60" height="50" rx="5" fill="#1a1a2e" /> <circle cx="50" cy="25" r="12" fill="#E8A849" /> <rect x="30" y="42" width="40" height="8" rx="2" fill="#333" />
+        </svg>
+        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-sm font-medium text-purple-700">
+         Foto
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-display text-xl font-bold mb-2">Galeri Foto</h3>
+        <p class="opacity-70 mb-4">Koleksi foto-foto terbaik dari berbagai tempat yang pernah dikunjungi.</p><button class="text-accent font-medium hover:text-accent-secondary transition-colors" onclick="openVideoModal('galeri')"> Lihat Detail → </button>
+       </div>
+      </div><!-- Portfolio Item 5 -->
+      <div class="portfolio-item visible bg-theme-secondary rounded-2xl overflow-hidden hover-lift" data-category="dokumentasi">
+       <div class="aspect-video bg-gradient-to-br from-red-400 to-rose-500 flex items-center justify-center relative">
+        <svg viewbox="0 0 100 60" class="w-32 h-20" xmlns="http://www.w3.org/2000/svg"><path d="M50,10 L60,25 L80,25 L65,35 L70,55 L50,42 L30,55 L35,35 L20,25 L40,25 Z" fill="#FFD700" />
+        </svg>
+        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-sm font-medium text-red-700">
+         Dokumentasi
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-display text-xl font-bold mb-2">Prestasi Lomba</h3>
+        <p class="opacity-70 mb-4">Dokumentasi pencapaian dan prestasi dari berbagai kompetisi yang diikuti.</p><button class="text-accent font-medium hover:text-accent-secondary transition-colors" onclick="openVideoModal('prestasi')"> Lihat Detail → </button>
+       </div>
+      </div><!-- Portfolio Item 6 -->
+      <div class="portfolio-item visible bg-theme-secondary rounded-2xl overflow-hidden hover-lift" data-category="video">
+       <div class="aspect-video bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center relative">
+        <svg viewbox="0 0 100 60" class="w-32 h-20" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="35" rx="35" ry="20" fill="#87CEEB" /> <path d="M30,35 Q40,20 50,35 Q60,20 70,35" fill="none" stroke="#228B22" stroke-width="3" /> <circle cx="50" cy="15" r="10" fill="#FFD700" />
+        </svg>
+        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-sm font-medium text-yellow-700">
+         Foto
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-display text-xl font-bold mb-2">Pemandangan Alam</h3>
+        <p class="opacity-70 mb-4">Foto-foto keindahan alam dari berbagai destinasi wisata.</p><button class="text-accent font-medium hover:text-accent-secondary transition-colors" onclick="openVideoModal('alam')"> Lihat Detail → </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- CV Section -->
+   <section id="cv" class="py-20 bg-theme-secondary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <p class="text-accent font-medium mb-2">Resume</p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-8">Curriculum Vitae</h2><!-- Download CV Button --> <button id="downloadCV" class="inline-flex items-center gap-3 px-8 py-4 bg-accent text-white rounded-full font-medium hover:bg-accent-secondary transition-colors hover-lift mb-12">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+       </svg> Unduh CV (PDF) </button>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Left Column -->
+      <div class="space-y-8"><!-- About Me -->
+       <div class="bg-theme rounded-2xl p-8 hover-lift">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+          </svg>
+         </div>
+         <h3 class="font-display text-2xl font-bold">Tentang Saya</h3>
+        </div>
+        <p class="leading-relaxed opacity-80">Saya Keysa Nazmi Hanifa, seorang yang suka bertraveling. Namun, waktu kecil saya suka membuat gambar dan sempat mengikuti beberapa lomba.</p>
+       </div><!-- Education -->
+       <div class="bg-theme rounded-2xl p-8 hover-lift">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0z" />
+          </svg>
+         </div>
+         <h3 class="font-display text-2xl font-bold">Pendidikan</h3>
+        </div>
+        <div class="space-y-6">
+         <div class="border-l-4 border-accent pl-4">
+          <p class="text-accent font-medium">2014 – 2020</p>
+          <p class="font-bold">SDN Cidahu</p>
+         </div>
+         <div class="border-l-4 border-accent pl-4">
+          <p class="text-accent font-medium">2020 – 2023</p>
+          <p class="font-bold">SMPN 4 Subang</p>
+         </div>
+         <div class="border-l-4 border-accent pl-4">
+          <p class="text-accent font-medium">2023 – Sekarang</p>
+          <p class="font-bold">SMAN 1 Subang</p>
+         </div>
+        </div>
+       </div><!-- Hobbies -->
+       <div class="bg-theme rounded-2xl p-8 hover-lift">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+          </svg>
+         </div>
+         <h3 class="font-display text-2xl font-bold">Kegemaran</h3>
+        </div>
+        <div class="flex flex-wrap gap-3"><span class="px-4 py-2 bg-accent/20 rounded-full text-accent font-medium">🎨 Menggambar</span> <span class="px-4 py-2 bg-accent/20 rounded-full text-accent font-medium">🎤 Menyanyi</span> <span class="px-4 py-2 bg-accent/20 rounded-full text-accent font-medium">🍳 Memasak</span>
+        </div>
+       </div>
+      </div><!-- Right Column -->
+      <div class="space-y-8"><!-- Experience -->
+       <div class="bg-theme rounded-2xl p-8 hover-lift">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clip-rule="evenodd" /><path d="M2 13.692V16a2 2 0 002 2h12a2 2 0 002-2v-2.308A24.974 24.974 0 0110 15c-2.796 0-5.487-.46-8-1.308z" />
+          </svg>
+         </div>
+         <h3 class="font-display text-2xl font-bold">Pengalaman</h3>
+        </div>
+        <div class="space-y-4">
+         <div class="flex items-start gap-3"><span class="text-accent text-xl">🏥</span>
+          <p>Mengikuti ekstrakurikuler PMR di SMP 4 Subang</p>
+         </div>
+         <div class="flex items-start gap-3"><span class="text-accent text-xl">🏆</span>
+          <p>Lomba menggambar tahun 2017 - <strong>Juara 1</strong></p>
+         </div>
+         <div class="flex items-start gap-3"><span class="text-accent text-xl">🥋</span>
+          <p>Pencak silat tahun 2023 - <strong>Juara 2</strong></p>
+         </div>
+         <div class="flex items-start gap-3"><span class="text-accent text-xl">🎯</span>
+          <p>Mengikuti ekstrakurikuler PMR, Pencak Silat, dan Badminton di SMAN 1 Subang</p>
+         </div>
+        </div>
+       </div><!-- Skills -->
+       <div class="bg-theme rounded-2xl p-8 hover-lift">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+         </div>
+         <h3 class="font-display text-2xl font-bold">Kemampuan</h3>
+        </div>
+        <div class="space-y-4">
+         <div>
+          <div class="flex justify-between mb-2"><span>Fotografi Perjalanan</span> <span class="text-accent font-medium">90%</span>
+          </div>
+          <div class="h-3 bg-theme-secondary rounded-full overflow-hidden">
+           <div class="skill-bar h-full rounded-full" style="width: 90%"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2"><span>Menggambar</span> <span class="text-accent font-medium">85%</span>
+          </div>
+          <div class="h-3 bg-theme-secondary rounded-full overflow-hidden">
+           <div class="skill-bar h-full rounded-full" style="width: 85%"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2"><span>Pencak Silat</span> <span class="text-accent font-medium">80%</span>
+          </div>
+          <div class="h-3 bg-theme-secondary rounded-full overflow-hidden">
+           <div class="skill-bar h-full rounded-full" style="width: 80%"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2"><span>PMR</span> <span class="text-accent font-medium">75%</span>
+          </div>
+          <div class="h-3 bg-theme-secondary rounded-full overflow-hidden">
+           <div class="skill-bar h-full rounded-full" style="width: 75%"></div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Contact Info -->
+       <div class="bg-theme rounded-2xl p-8 hover-lift">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 20 20">
+           <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+          </svg>
+         </div>
+         <h3 class="font-display text-2xl font-bold">Kontak</h3>
+        </div>
+        <div class="space-y-4"><a href="mailto:keysahanifa36@gmail.com" class="flex items-center gap-3 hover:text-accent transition-colors"> <span class="text-2xl">📧</span> <span>keysahanifa36@gmail.com</span> </a> <a href="https://instagram.com/xoxo_kayf._" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 hover:text-accent transition-colors"> <span class="text-2xl">📸</span> <span>@xoxo_kayf._</span> </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="kontak" class="py-20 bg-theme">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <p class="text-accent font-medium mb-2">Hubungi</p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold">Kontak Saya</h2>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Contact Form -->
+      <div class="bg-theme-secondary rounded-2xl p-8">
+       <h3 class="font-display text-2xl font-bold mb-6">Kirim Pesan</h3>
+       <form id="contactForm" class="space-y-6">
+        <div><label for="contactName" class="block mb-2 font-medium">Nama</label> <input type="text" id="contactName" name="name" required class="w-full px-4 py-3 rounded-xl bg-theme border-2 border-transparent focus:border-accent transition-colors" placeholder="Masukkan nama Anda">
+        </div>
+        <div><label for="contactEmail" class="block mb-2 font-medium">Email</label> <input type="email" id="contactEmail" name="email" required class="w-full px-4 py-3 rounded-xl bg-theme border-2 border-transparent focus:border-accent transition-colors" placeholder="Masukkan email Anda">
+        </div>
+        <div><label for="contactMessage" class="block mb-2 font-medium">Pesan</label> <textarea id="contactMessage" name="message" rows="5" required class="w-full px-4 py-3 rounded-xl bg-theme border-2 border-transparent focus:border-accent transition-colors resize-none" placeholder="Tulis pesan Anda"></textarea>
+        </div><button type="submit" id="submitBtn" class="w-full py-4 bg-accent text-white rounded-xl font-medium hover:bg-accent-secondary transition-colors hover-lift flex items-center justify-center gap-2"> <span>Kirim Pesan</span>
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+         </svg></button>
+       </form>
+       <div id="formMessage" class="mt-4 hidden"></div>
+      </div><!-- Contact Info & Social Media -->
+      <div class="space-y-8">
+       <div class="bg-theme-secondary rounded-2xl p-8">
+        <h3 class="font-display text-2xl font-bold mb-6">Informasi Kontak</h3>
+        <div class="space-y-6">
+         <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
+           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 20 20">
+            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+           </svg>
+          </div>
+          <div>
+           <p class="font-medium text-accent">Email</p><a href="mailto:keysahanifa36@gmail.com" class="hover:text-accent transition-colors">keysahanifa36@gmail.com</a>
+          </div>
+         </div>
+         <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
+           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+           </svg>
+          </div>
+          <div>
+           <p class="font-medium text-accent">Instagram</p><a href="https://instagram.com/xoxo_kayf._" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">@xoxo_kayf._</a>
+          </div>
+         </div>
+        </div>
+       </div><!-- Messages List -->
+       <div class="bg-theme-secondary rounded-2xl p-8">
+        <h3 class="font-display text-2xl font-bold mb-6">Pesan Terbaru</h3>
+        <div id="messagesList" class="space-y-4 max-h-64 overflow-y-auto">
+         <p class="text-center opacity-60">Belum ada pesan</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main><!-- Footer -->
+  <footer class="bg-theme-secondary py-12">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+     <div class="text-center md:text-left"><a href="#beranda" class="font-display text-2xl font-bold text-accent">Keysa<span class="text-accent-secondary">.</span></a>
+      <p id="footerText" class="mt-2 opacity-70">© 2026 Keysa Nazmi Hanifa. Semua hak dilindungi.</p>
+     </div>
+     <div class="flex items-center gap-4"><a href="mailto:keysahanifa36@gmail.com" class="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white hover:bg-accent-secondary transition-colors" aria-label="Email">
+       <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20">
+        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+       </svg></a> <a href="https://instagram.com/xoxo_kayf._" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white hover:opacity-80 transition-opacity" aria-label="Instagram">
+       <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+       </svg></a>
+     </div>
+    </div>
+   </div>
+  </footer><!-- Chatbot Bubble -->
+  <div class="chatbot-bubble"><button id="chatbotToggle" class="w-16 h-16 rounded-full bg-accent text-white shadow-lg hover:bg-accent-secondary transition-all hover:scale-110 flex items-center justify-center" aria-label="Open chat">
+    <svg class="w-8 h-8" fill="currentColor" viewbox="0 0 20 20">
+     <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd" />
+    </svg></button> <!-- Chat Window -->
+   <div id="chatWindow" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 bg-theme rounded-2xl shadow-2xl overflow-hidden">
+    <div class="bg-accent text-white p-4 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center"><span class="text-xl">🤖</span>
+      </div>
+      <div>
+       <p class="font-bold">Keysa Bot</p>
+       <p class="text-xs opacity-80">Online</p>
+      </div>
+     </div><button id="closeChatbot" class="hover:bg-white/20 p-2 rounded-full transition-colors" aria-label="Close chat">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <div id="chatMessages" class="h-64 overflow-y-auto p-4 space-y-4 bg-theme-secondary">
+     <div class="flex gap-3">
+      <div class="w-8 h-8 rounded-full bg-accent flex items-center justify-center flex-shrink-0"><span>🤖</span>
+      </div>
+      <div class="bg-theme rounded-2xl rounded-tl-none p-3 max-w-xs">
+       <p class="text-sm">Halo! Selamat datang di portfolio Keysa. Ada yang bisa saya bantu? 😊</p>
+      </div>
+     </div>
+    </div>
+    <div class="p-4 bg-theme border-t border-theme-secondary">
+     <form id="chatForm" class="flex gap-2"><label for="chatInput" class="sr-only">Ketik pesan</label> <input type="text" id="chatInput" placeholder="Ketik pesan..." class="flex-1 px-4 py-2 rounded-full bg-theme-secondary border-2 border-transparent focus:border-accent transition-colors text-sm"> <button type="submit" class="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center hover:bg-accent-secondary transition-colors" aria-label="Send message">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+       </svg></button>
+     </form>
+    </div>
+   </div>
+  </div><!-- Video Modal -->
+  <div id="videoModal" class="video-modal">
+   <div class="relative max-w-4xl w-full mx-4"><button id="closeVideoModal" class="absolute -top-12 right-0 text-white hover:text-accent transition-colors" aria-label="Close modal">
+     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+     </svg></button>
+    <div class="bg-theme rounded-2xl p-8 text-center">
+     <h3 id="modalTitle" class="font-display text-2xl font-bold mb-4">Detail Karya</h3>
+     <p id="modalDescription" class="opacity-80 mb-6">Deskripsi karya akan ditampilkan di sini.</p>
+     <div class="aspect-video bg-theme-secondary rounded-xl flex items-center justify-center"><span class="text-6xl">🎬</span>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Default Configuration
+    const defaultConfig = {
+      hero_title: "Aku, Karyaku dalam Traveling",
+      bio_text: "Saya Nazmi Hanifa, seorang yang suka berrekreasi atau traveling. Namun, waktu kecil saya suka menggambar dan sempat mengikuti beberapa lomba.",
+      footer_text: "© 2026 Keysa Nazmi Hanifa. Semua hak dilindungi.",
+      background_color: "#FDF6E3",
+      surface_color: "#F5E6D3",
+      text_color: "#5D4037",
+      accent_color: "#E8A849",
+      accent_secondary_color: "#D4763A",
+      font_family: "Cormorant Garamond",
+      font_size: 16,
+      dark_mode: false
+    };
+
+    let config = { ...defaultConfig };
+    let messages = [];
+    let currentRecordCount = 0;
+
+    // Data Handler for Data SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        messages = data;
+        currentRecordCount = data.length;
+        renderMessages();
+      }
+    };
+
+    // Render messages list
+    function renderMessages() {
+      const messagesList = document.getElementById('messagesList');
+      if (!messagesList) return;
+      
+      if (messages.length === 0) {
+        messagesList.innerHTML = '<p class="text-center opacity-60">Belum ada pesan</p>';
+        return;
+      }
+      
+      const existingItems = new Map([...messagesList.children].filter(el => el.dataset.messageId).map(el => [el.dataset.messageId, el]));
+      
+      messages.slice().reverse().forEach((msg, index) => {
+        const msgId = msg.__backendId || `temp-${index}`;
+        if (existingItems.has(msgId)) {
+          const el = existingItems.get(msgId);
+          el.querySelector('.msg-name').textContent = msg.name;
+          el.querySelector('.msg-text').textContent = msg.message;
+          existingItems.delete(msgId);
+        } else {
+          const div = document.createElement('div');
+          div.className = 'bg-theme rounded-xl p-4';
+          div.dataset.messageId = msgId;
+          div.innerHTML = `
+            <p class="msg-name font-bold text-accent">${escapeHtml(msg.name)}</p>
+            <p class="msg-text text-sm opacity-80 mt-1">${escapeHtml(msg.message)}</p>
+          `;
+          messagesList.appendChild(div);
+        }
+      });
+      
+      existingItems.forEach(el => el.remove());
+    }
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Element SDK Configuration
+    async function initElementSdk() {
+      if (window.elementSdk) {
+        await window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (newConfig) => {
+            config = { ...defaultConfig, ...newConfig };
+            applyConfig();
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              {
+                get: () => cfg.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  cfg.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => cfg.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  cfg.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                }
+              },
+              {
+                get: () => cfg.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  cfg.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => cfg.accent_color || defaultConfig.accent_color,
+                set: (value) => {
+                  cfg.accent_color = value;
+                  window.elementSdk.setConfig({ accent_color: value });
+                }
+              },
+              {
+                get: () => cfg.accent_secondary_color || defaultConfig.accent_secondary_color,
+                set: (value) => {
+                  cfg.accent_secondary_color = value;
+                  window.elementSdk.setConfig({ accent_secondary_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => cfg.font_family || defaultConfig.font_family,
+              set: (value) => {
+                cfg.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => cfg.font_size || defaultConfig.font_size,
+              set: (value) => {
+                cfg.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ["hero_title", cfg.hero_title || defaultConfig.hero_title],
+            ["bio_text", cfg.bio_text || defaultConfig.bio_text],
+            ["footer_text", cfg.footer_text || defaultConfig.footer_text]
+          ])
+        });
+        
+        config = { ...defaultConfig, ...window.elementSdk.config };
+        applyConfig();
+      }
+    }
+
+    // Apply configuration to UI
+    function applyConfig() {
+      const heroTitle = document.getElementById('heroTitle');
+      if (heroTitle) {
+        const title = config.hero_title || defaultConfig.hero_title;
+        heroTitle.innerHTML = title.replace('Traveling', '<span class="text-accent">Traveling</span>');
+      }
+      
+      const bioText = document.getElementById('bioText');
+      if (bioText) bioText.textContent = config.bio_text || defaultConfig.bio_text;
+      
+      const footerText = document.getElementById('footerText');
+      if (footerText) footerText.textContent = config.footer_text || defaultConfig.footer_text;
+      
+      // Apply colors
+      document.documentElement.style.setProperty('--bg-primary', config.background_color || defaultConfig.background_color);
+      document.documentElement.style.setProperty('--bg-secondary', config.surface_color || defaultConfig.surface_color);
+      document.documentElement.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
+      document.documentElement.style.setProperty('--accent-primary', config.accent_color || defaultConfig.accent_color);
+      document.documentElement.style.setProperty('--accent-secondary', config.accent_secondary_color || defaultConfig.accent_secondary_color);
+      
+      // Apply font
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      document.querySelectorAll('.font-display').forEach(el => {
+        el.style.fontFamily = `${fontFamily}, serif`;
+      });
+      
+      // Apply font size
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.documentElement.style.fontSize = `${baseSize}px`;
+    }
+
+    // Initialize Data SDK
+    async function initDataSdk() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error("Failed to initialize data SDK");
+        }
+      }
+    }
+
+    // Theme Toggle
+    function initThemeToggle() {
+      const themeToggle = document.getElementById('themeToggle');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      const html = document.documentElement;
+      
+      themeToggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        const isDark = html.classList.contains('dark');
+        sunIcon.classList.toggle('hidden', !isDark);
+        moonIcon.classList.toggle('hidden', isDark);
+        
+        if (isDark) {
+          document.documentElement.style.setProperty('--bg-primary', '#2D2A26');
+          document.documentElement.style.setProperty('--bg-secondary', '#3D3833');
+          document.documentElement.style.setProperty('--text-primary', '#F5E6D3');
+        } else {
+          document.documentElement.style.setProperty('--bg-primary', config.background_color || defaultConfig.background_color);
+          document.documentElement.style.setProperty('--bg-secondary', config.surface_color || defaultConfig.surface_color);
+          document.documentElement.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
+        }
+      });
+    }
+
+    // Mobile Menu
+    function initMobileMenu() {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Scroll Progress
+    function initScrollProgress() {
+      const scrollIndicator = document.getElementById('scrollIndicator');
+      
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        scrollIndicator.style.width = `${scrollPercent}%`;
+      });
+    }
+
+    // Scroll Animations
+    function initScrollAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      document.querySelectorAll('.portfolio-item').forEach(item => {
+        observer.observe(item);
+      });
+    }
+
+    // Counter Animation
+    function initCounter() {
+      const counter = document.getElementById('countryCounter');
+      const targetValue = 2;
+      let currentValue = 0;
+      
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && currentValue === 0) {
+          const interval = setInterval(() => {
+            currentValue++;
+            counter.textContent = currentValue;
+            if (currentValue >= targetValue) {
+              clearInterval(interval);
+            }
+          }, 500);
+        }
+      }, { threshold: 0.5 });
+      
+      observer.observe(counter);
+    }
+
+    // Portfolio Filter
+    function initPortfolioFilter() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const portfolioItems = document.querySelectorAll('.portfolio-item');
+      
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-accent', 'text-white');
+            b.classList.add('border-2', 'border-accent', 'text-accent');
+          });
+          btn.classList.add('bg-accent', 'text-white');
+          btn.classList.remove('border-2', 'border-accent', 'text-accent');
+          
+          const filter = btn.dataset.filter;
+          
+          portfolioItems.forEach(item => {
+            if (filter === 'semua') {
+              item.style.display = 'block';
+            } else if (filter === 'dokumentasi' && item.dataset.category === 'dokumentasi') {
+              item.style.display = 'block';
+            } else if (filter === 'video' && item.dataset.category === 'video') {
+              item.style.display = 'block';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+    }
+
+    // Contact Form
+    function initContactForm() {
+      const form = document.getElementById('contactForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const formMessage = document.getElementById('formMessage');
+      
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        if (currentRecordCount >= 999) {
+          formMessage.className = 'mt-4 p-4 bg-red-100 text-red-700 rounded-xl';
+          formMessage.textContent = 'Maaf, batas pesan sudah tercapai (999 pesan).';
+          formMessage.classList.remove('hidden');
+          return;
+        }
+        
+        const name = document.getElementById('contactName').value;
+        const email = document.getElementById('contactEmail').value;
+        const message = document.getElementById('contactMessage').value;
+        
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="animate-spin">⏳</span> Mengirim...';
+        
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create({
+            name,
+            email,
+            message,
+            createdAt: new Date().toISOString()
+          });
+          
+          if (result.isOk) {
+            formMessage.className = 'mt-4 p-4 bg-green-100 text-green-700 rounded-xl';
+            formMessage.textContent = 'Pesan berhasil dikirim! Terima kasih.';
+            form.reset();
+          } else {
+            formMessage.className = 'mt-4 p-4 bg-red-100 text-red-700 rounded-xl';
+            formMessage.textContent = 'Gagal mengirim pesan. Silakan coba lagi.';
+          }
+        } else {
+          formMessage.className = 'mt-4 p-4 bg-green-100 text-green-700 rounded-xl';
+          formMessage.textContent = 'Pesan berhasil dikirim! Terima kasih.';
+          form.reset();
+        }
+        
+        formMessage.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Kirim Pesan</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>';
+        
+        setTimeout(() => {
+          formMessage.classList.add('hidden');
+        }, 5000);
+      });
+    }
+
+    // Chatbot
+    function initChatbot() {
+      const chatbotToggle = document.getElementById('chatbotToggle');
+      const chatWindow = document.getElementById('chatWindow');
+      const closeChatbot = document.getElementById('closeChatbot');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const chatMessages = document.getElementById('chatMessages');
+      
+      chatbotToggle.addEventListener('click', () => {
+        chatWindow.classList.toggle('hidden');
+      });
+      
+      closeChatbot.addEventListener('click', () => {
+        chatWindow.classList.add('hidden');
+      });
+      
+      const botResponses = {
+        'halo': 'Halo! Senang bertemu dengan kamu! 👋',
+        'hai': 'Hai juga! Ada yang bisa saya bantu? 😊',
+        'siapa': 'Saya adalah Keysa Nazmi Hanifa, seorang traveler dan seniman. Saya suka menjelajahi tempat baru dan mengabadikan momen indah! ✈️',
+        'kontak': 'Kamu bisa menghubungi Keysa melalui:\n📧 Email: keysahanifa36@gmail.com\n📸 Instagram: @xoxo_kayf._',
+        'portofolio': 'Lihat karya-karya Keysa di bagian Portofolio! Ada dokumentasi perjalanan, foto, dan video menarik. 🎬',
+        'cv': 'Kamu bisa mengunduh CV Keysa dengan mengklik tombol "Unduh CV" di bagian CV. 📄',
+        'hobi': 'Keysa suka menggambar, menyanyi, dan memasak! 🎨🎤🍳',
+        'pendidikan': 'Keysa sedang bersekolah di SMAN 1 Subang. Sebelumnya di SMPN 4 Subang dan SDN Cidahu. 🎓',
+        'prestasi': 'Keysa pernah meraih Juara 1 lomba menggambar (2017) dan Juara 2 pencak silat (2023)! 🏆',
+        'negara': 'Keysa sudah mengunjungi 2 negara! Perjalanan masih berlanjut... ✈️🌍'
+      };
+      
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const userMessage = chatInput.value.trim();
+        if (!userMessage) return;
+        
+        // Add user message
+        const userDiv = document.createElement('div');
+        userDiv.className = 'flex gap-3 justify-end';
+        userDiv.innerHTML = `
+          <div class="bg-accent text-white rounded-2xl rounded-tr-none p-3 max-w-xs">
+            <p class="text-sm">${escapeHtml(userMessage)}</p>
+          </div>
+        `;
+        chatMessages.appendChild(userDiv);
+        
+        chatInput.value = '';
+        
+        // Generate bot response
+        setTimeout(() => {
+          let response = 'Maaf, saya tidak mengerti. Coba tanyakan tentang: siapa, kontak, portofolio, cv, hobi, pendidikan, prestasi, atau negara. 🤔';
+          
+          const lowerMessage = userMessage.toLowerCase();
+          for (const [key, value] of Object.entries(botResponses)) {
+            if (lowerMessage.includes(key)) {
+              response = value;
+              break;
+            }
+          }
+          
+          const botDiv = document.createElement('div');
+          botDiv.className = 'flex gap-3';
+          botDiv.innerHTML = `
+            <div class="w-8 h-8 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
+              <span>🤖</span>
+            </div>
+            <div class="bg-theme rounded-2xl rounded-tl-none p-3 max-w-xs">
+              <p class="text-sm whitespace-pre-line">${escapeHtml(response)}</p>
+            </div>
+          `;
+          chatMessages.appendChild(botDiv);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 500);
+        
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      });
+    }
+
+    // Video Modal
+    function openVideoModal(type) {
+      const modal = document.getElementById('videoModal');
+      const title = document.getElementById('modalTitle');
+      const description = document.getElementById('modalDescription');
+      
+      const content = {
+        'bali': { title: 'Perjalanan ke Bali', desc: 'Dokumentasi lengkap perjalanan wisata ke Pulau Dewata dengan berbagai destinasi menarik seperti pantai, pura, dan sawah terasering.' },
+        'video': { title: 'Video Perjalanan', desc: 'Kompilasi video singkat dari berbagai momen perjalanan yang berkesan dan tidak terlupakan.' },
+        'catatan': { title: 'Catatan Perjalanan', desc: 'Kumpulan catatan dan jurnal dari setiap petualangan yang dilalui, berisi cerita dan pengalaman unik.' },
+        'galeri': { title: 'Galeri Foto', desc: 'Koleksi foto-foto terbaik dari berbagai tempat yang pernah dikunjungi dengan berbagai tema menarik.' },
+        'prestasi': { title: 'Prestasi Lomba', desc: 'Dokumentasi pencapaian dan prestasi dari berbagai kompetisi yang diikuti, termasuk piagam dan sertifikat.' },
+        'alam': { title: 'Pemandangan Alam', desc: 'Foto-foto keindahan alam dari berbagai destinasi wisata yang memukau dan menginspirasi.' }
+      };
+      
+      const selected = content[type] || { title: 'Detail Karya', desc: 'Informasi karya akan ditampilkan di sini.' };
+      title.textContent = selected.title;
+      description.textContent = selected.desc;
+      
+      modal.classList.add('active');
+    }
+    
+    document.getElementById('closeVideoModal').addEventListener('click', () => {
+      document.getElementById('videoModal').classList.remove('active');
+    });
+    
+    document.getElementById('videoModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('videoModal')) {
+        document.getElementById('videoModal').classList.remove('active');
+      }
+    });
+
+    // Download CV
+    function initDownloadCV() {
+      const downloadBtn = document.getElementById('downloadCV');
+      
+      downloadBtn.addEventListener('click', () => {
+        const cvContent = `
+CURRICULUM VITAE
+
+═══════════════════════════════════════════════════════════════
+
+KEYSA NAZMI HANIFA
+Traveler & Artist
+
+═══════════════════════════════════════════════════════════════
+
+TENTANG SAYA
+─────────────────────────────────────────────────────────────────
+Saya Keysa Nazmi Hanifa, seorang yang suka bertraveling. 
+Namun, waktu kecil saya suka membuat gambar dan sempat 
+mengikuti beberapa lomba.
+
+═══════════════════════════════════════════════════════════════
+
+PENDIDIKAN
+─────────────────────────────────────────────────────────────────
+• 2014 – 2020    SDN Cidahu
+• 2020 – 2023    SMPN 4 Subang
+• 2023 – Sekarang    SMAN 1 Subang
+
+═══════════════════════════════════════════════════════════════
+
+PENGALAMAN
+─────────────────────────────────────────────────────────────────
+• Mengikuti ekstrakurikuler PMR di SMP 4 Subang
+• Lomba menggambar tahun 2017 - Juara 1
+• Pencak silat tahun 2023 - Juara 2
+• Mengikuti ekstrakurikuler PMR, Pencak Silat, dan 
+  Badminton di SMAN 1 Subang
+
+═══════════════════════════════════════════════════════════════
+
+KEGEMARAN
+─────────────────────────────────────────────────────────────────
+• Menggambar
+• Menyanyi
+• Memasak
+
+═══════════════════════════════════════════════════════════════
+
+KEMAMPUAN
+─────────────────────────────────────────────────────────────────
+• Fotografi Perjalanan    ████████████████████░░   90%
+• Menggambar              █████████████████░░░░░   85%
+• Pencak Silat            ████████████████░░░░░░   80%
+• PMR                     ███████████████░░░░░░░   75%
+
+═══════════════════════════════════════════════════════════════
+
+KONTAK
+─────────────────────────────────────────────────────────────────
+Email     : keysahanifa36@gmail.com
+Instagram : @xoxo_kayf._
+
+═══════════════════════════════════════════════════════════════
+
+Negara yang sudah dikunjungi: 2 negara
+
+═══════════════════════════════════════════════════════════════
+
+© 2026 Keysa Nazmi Hanifa. Semua hak dilindungi.
+        `;
+        
+        const blob = new Blob([cvContent], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'CV_Keysa_Nazmi_Hanifa.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    // Smooth Scroll
+    function initSmoothScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    // Initialize all features
+    async function init() {
+      await initElementSdk();
+      await initDataSdk();
+      initThemeToggle();
+      initMobileMenu();
+      initScrollProgress();
+      initScrollAnimations();
+      initCounter();
+      initPortfolioFilter();
+      initContactForm();
+      initChatbot();
+      initDownloadCV();
+      initSmoothScroll();
+      applyConfig();
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c899acae416b58a',t:'MTc3MDIwMjIwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
